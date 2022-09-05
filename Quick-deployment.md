@@ -128,4 +128,4 @@ curl -x https://USERNAME:PASSWORD@DOMAIN http://ifconfig.co
 
 It should output server's IP address.
 
-Done. You may proceed to setting up your clients to use your proxy.
+Done. You may proceed to [[setting up your clients|Setup HTTPS proxy clients]] to use your proxy.
