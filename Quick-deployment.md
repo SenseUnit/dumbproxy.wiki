@@ -1,5 +1,3 @@
-# dumbproxy quick deployment guide
-
 This guide explains deployment of secure (HTTP-over-TLS) proxy on any mainstream Linux server. Make sure no errors reported on each step before proceeding to next one.
 
 ## Step 1. Install VPS
