@@ -52,7 +52,5 @@ It is possible to expose remote HTTPS proxy as a local plaintext HTTP proxy with
 
 ## Using with Android
 
-1. Run proxy server.
-2. Install Adguard on your Android: [Guide](https://adguard.com/en/adguard-android/overview.html).
-3. Follow [this guide](https://adguard.com/en/blog/configure-proxy.html#configuringproxyinadguardforandroid), skipping server configuration. Use proxy type HTTPS if you set up TLS-enabled server or else use HTTP type.
-4. Enjoy!
+1. Install Adguard on your Android: [Guide](https://adguard.com/en/adguard-android/overview.html).
+2. Follow [this guide](https://adguard.com/en/blog/configure-proxy.html#configuringproxyinadguardforandroid), skipping server configuration. Use proxy type HTTPS if you set up TLS-enabled server or else use HTTP type.
