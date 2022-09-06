@@ -1,36 +1,6 @@
-This guide explains deployment of secure (HTTP-over-TLS) proxy on any mainstream Linux server. Make sure no errors reported on each step before proceeding to next one.
+This guide explains deployment of secure (HTTP-over-TLS) proxy on any mainstream Linux server. This guide only assumes `curl` utility is present on server and you have a root shell. Make sure no errors reported on each step before proceeding to next one.
 
-## Step 1. Install VPS
-
-Latest Debian version (current one is 11) or latest LTS version of Ubuntu (current one is 22.04) is recommended.
-
-## Step 2. Install dependencies
-
-### Debian/Ubuntu
-
-```
-apt update && apt install -y curl apache2-utils
-```
-
-### Fedora/Rocky Linux
-
-```
-dnf -y install curl httpd-tools
-```
-
-### CentOS
-
-```
-yum install -y curl httpd-tools
-```
-
-###	openSUSE
-
-```
-zypper in -y curl apache2-utils
-```
-
-## Step 3. Bind domain name to server IP address
+## Step 1. Bind domain name to server IP address
 
 Domain is needed for smooth TLS operation. You can either get (buy) some domain and attach it to IP address of your VPS, or use wildcard DNS service [nip.io](https://nip.io/). In later case, nip.io allows you to do that binding by mapping any IP Address to a hostname using the following formats:
 
@@ -51,22 +21,22 @@ With a name:
 
 **So, for example, for VPS with address `198.51.100.11` we can use domain name `someword-198-51-100-11.nip.io` outright.**
 
-## Step 4. Install dumbproxy
+## Step 2. Install dumbproxy
 
 Run command:
 
 ```bash
-curl -Lo /usr/local/bin/dumbproxy 'https://github.com/Snawoot/dumbproxy/releases/download/v1.5.0/dumbproxy.linux-amd64' && chmod +x /usr/local/bin/dumbproxy
+curl -Lo /usr/local/bin/dumbproxy 'https://github.com/Snawoot/dumbproxy/releases/download/v1.6.0/dumbproxy.linux-amd64' && chmod +x /usr/local/bin/dumbproxy
 ```
 
-Check if installation was successful. Command `dumbproxy -version` should output `v1.5.0`.
+Check if installation was successful. Command `dumbproxy -version` should output `v1.6.0`.
 
-## Step 5. Configure dumbproxy
+## Step 3. Configure dumbproxy
 
 Create password file. Run following command, replacing `USERNAME` and `PASSWORD` with actual desired values:
 
 ```
-touch /etc/dumbproxy.htpasswd && htpasswd -bBC 4 /etc/dumbproxy.htpasswd USERNAME PASSWORD
+dumbproxy -passwd /etc/dumbproxy.htpasswd USERNAME PASSWORD
 ```
 
 Configure dumbproxy. Create file `/etc/default/dumbproxy` with following content:
@@ -104,7 +74,7 @@ Finally, apply systemd configuration:
 systemctl daemon-reload
 ```
 
-## Step 6. Run dumbproxy
+## Step 4. Run dumbproxy
 
 Enable autostart:
 
