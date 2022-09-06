@@ -1,6 +1,6 @@
 This guide explains deployment of secure (HTTP-over-TLS) proxy on any mainstream Linux server. This guide only assumes `curl` utility is present on server and you have a root shell. Make sure no errors reported on each step before proceeding to next one.
 
-## Step 1. Bind domain name to server IP address
+## Step 1. Attach the domain name (public wildcard or your own)
 
 Domain is needed for smooth TLS operation. You can either get (buy) some domain and attach it to IP address of your VPS, or use wildcard DNS service [nip.io](https://nip.io/). In later case, nip.io allows you to do that binding by mapping any IP Address to a hostname using the following formats:
 
