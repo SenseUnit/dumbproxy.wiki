@@ -23,13 +23,13 @@ With a name:
 
 ## Step 2. Install dumbproxy
 
-Run command:
+Assuming `amd64` processor architecture, for other cases get binary [here](https://github.com/Snawoot/dumbproxy/releases/latest). Run command:
 
 ```bash
-curl -Lo /usr/local/bin/dumbproxy 'https://github.com/Snawoot/dumbproxy/releases/download/v1.6.0/dumbproxy.linux-amd64' && chmod +x /usr/local/bin/dumbproxy
+curl -Lo /usr/local/bin/dumbproxy 'https://github.com/Snawoot/dumbproxy/releases/download/v1.6.1/dumbproxy.linux-amd64' && chmod +x /usr/local/bin/dumbproxy
 ```
 
-Check if installation was successful. Command `dumbproxy -version` should output `v1.6.0`.
+Check if installation was successful. Command `/usr/local/bin/dumbproxy -version` should output `v1.6.1`.
 
 ## Step 3. Configure dumbproxy
 
