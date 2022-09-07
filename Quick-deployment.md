@@ -1,4 +1,4 @@
-This guide explains deployment of secure (HTTP-over-TLS) proxy on any mainstream Linux server. This guide only assumes `curl` utility is present on server and you have a root shell. Make sure no errors reported on each step before proceeding to next one.
+This guide explains deployment of secure (HTTP-over-TLS) proxy on any mainstream Linux distro. This guide only assumes `curl` utility is present on server and you have a root shell. Make sure no errors reported on each step before proceeding to next one.
 
 ## Step 1. Attach the domain name (public wildcard or your own)
 
