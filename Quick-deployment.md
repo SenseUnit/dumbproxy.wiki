@@ -1,25 +1,15 @@
 This guide explains deployment of secure (HTTP-over-TLS) proxy on any mainstream Linux server. This guide only assumes `curl` utility is present on server and you have a root shell. Make sure no errors reported on each step before proceeding to next one.
 
-## Step 1. Attach the domain name (public wildcard or your own)
+## Step 1. Attach the domain name
 
-Domain is needed for smooth TLS operation. You can either get (buy) some domain and attach it to IP address of your VPS, or use wildcard DNS service [nip.io](https://nip.io/). In later case, nip.io allows you to do that binding by mapping any IP Address to a hostname using the following formats:
+Domain is needed for smooth TLS operation. You can either get (buy) some domain and attach it to IP address of your VPS, or use some free domain service. In later case, parent domain of your domain has to be listed in the [public suffix list](https://publicsuffix.org/list/public_suffix_list.dat). Otherwise there may be problems with Let's Encrypt rate limits for top domain of that service. This guide we use free domain service freemyip.com, which gives free domain to user without any registration.
 
-Without a name:
+1. Visit page [https://freemyip.com/](https://freemyip.com/).
+2. Pick some nice-looking domain name and claim it.
+3. Save that URL which you'll get back.
+4. Issue following command on your server: `curl 'URL'` where `URL` is that url you've got from freemyip. Note that single quotes around URL!
 
-* 10.0.0.1.nip.io maps to 10.0.0.1
-* 192-168-1-250.nip.io maps to 192.168.1.250
-* 0a000803.nip.io maps to 10.0.8.3
-
-With a name:
-
-* app.10.8.0.1.nip.io maps to 10.8.0.1
-* app-116-203-255-68.nip.io maps to 116.203.255.68
-* app-c0a801fc.nip.io maps to 192.168.1.252
-* customer1.app.10.0.0.1.nip.io maps to 10.0.0.1
-* customer2-app-127-0-0-1.nip.io maps to 127.0.0.1
-* customer3-app-7f000101.nip.io maps to 127.0.1.1
-
-**So, for example, for VPS with address `198.51.100.11` we can use domain name `someword-198-51-100-11.nip.io` outright.**
+You may check if this step was a success: ping domain name, it should resolve to IP address of your VPS. If it's not happening, wait couple of minutes and retry.
 
 ## Step 2. Install dumbproxy
 
