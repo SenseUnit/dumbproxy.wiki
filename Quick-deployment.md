@@ -1,4 +1,4 @@
-This guide explains deployment of secure (HTTP-over-TLS) proxy on any mainstream Linux server. This guide only assumes `curl` utility is present on server and you have a root shell. Make sure no errors reported on each step before proceeding to next one.
+This guide explains deployment of secure (HTTP-over-TLS) proxy server on any mainstream Linux distro. This guide only assumes `curl` utility is present on server and you have a root shell. Make sure no errors reported on each step before proceeding to next one.
 
 ## Step 1. Attach the domain name
 
@@ -13,13 +13,13 @@ You may check if this step was a success: ping domain name, it should resolve to
 
 ## Step 2. Install dumbproxy
 
-Run command:
+Assuming `amd64` processor architecture, for other cases get binary [here](https://github.com/Snawoot/dumbproxy/releases/latest). Run command:
 
 ```bash
-curl -Lo /usr/local/bin/dumbproxy 'https://github.com/Snawoot/dumbproxy/releases/download/v1.6.0/dumbproxy.linux-amd64' && chmod +x /usr/local/bin/dumbproxy
+curl -Lo /usr/local/bin/dumbproxy 'https://github.com/Snawoot/dumbproxy/releases/download/v1.6.1/dumbproxy.linux-amd64' && chmod +x /usr/local/bin/dumbproxy
 ```
 
-Check if installation was successful. Command `dumbproxy -version` should output `v1.6.0`.
+Check if installation was successful. Command `/usr/local/bin/dumbproxy -version` should output `v1.6.1`.
 
 ## Step 3. Configure dumbproxy
 
