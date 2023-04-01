@@ -127,5 +127,8 @@ Socket unit will invoke service automatically on first connection to it. That's 
 Alternatively, it is possible to run dumbproxy with socket activation and custom VRF from command line like this:
 
 ```bash
-sudo systemd-socket-activate -E HOME=/var/lib/dumbproxy -l 0.0.0.0:443 ip vrf exec proton-vrf setpriv --reuid dumbproxy --regid dumbproxy --clear-groups ./bin/dumbproxy --bind-address=''
+sudo systemd-socket-activate -E HOME=/var/lib/dumbproxy -l 0.0.0.0:443 \
+    ip vrf exec proton-vrf \
+    setpriv --reuid dumbproxy --regid dumbproxy --clear-groups \
+    /usr/local/bin/dumbproxy --bind-address=''
 ```
