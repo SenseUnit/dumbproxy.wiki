@@ -39,3 +39,10 @@ WantedBy=sockets.target
 OPTIONS=-auth basicfile://?path=/var/lib/dumbproxy/dumbproxy.htpasswd \
 	-autocert
 ```
+
+Enable service:
+
+```
+systemctl daemon-reload
+systemctl enable dumbproxy.socket
+```
