@@ -45,4 +45,5 @@ Enable service:
 ```
 systemctl daemon-reload
 systemctl enable dumbproxy.socket
+systemctl start dumbproxy.socket
 ```
