@@ -5,7 +5,7 @@ A bit more secure deployment of dumbproxy with SystemD, using maximum system iso
 ```
 [Unit]
 Description=Dumb Proxy
-Documentation=https://github.com/Snawoot/dumbproxy/
+Documentation=https://github.com/SenseUnit/dumbproxy/
 After=network.target network-online.target
 Requires=network-online.target
 
