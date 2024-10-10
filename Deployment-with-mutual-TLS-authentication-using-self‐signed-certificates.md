@@ -1,6 +1,3 @@
-> [!WARNING]
-> **Work on this article is in progress.**
-
 This guide explains deployment of secure (HTTP-over-TLS) proxy server on any mainstream Linux distro. In the configuration presented below both client and server authenticate each other using self-signed certificates. Such configuration does not require domain name to be attached to the server and doesn't depend on any external certificate authority.
 
 > [!NOTE]
@@ -34,7 +31,7 @@ Following files will appear in your working directory:
 | rootCA-key.pem | **NO** | **NO** | certificate authority private key |
 | rootCA.pem | **YES** | **YES** | certificate authority root certificate |
 
-## Step 2. Install dumbproxy
+## Step 2. Install dumbproxy on your server
 
 Assuming `amd64` processor architecture, for other cases get binary [here](https://github.com/SenseUnit/dumbproxy/releases/latest). Run command:
 
@@ -114,3 +111,17 @@ curl --proxy https://203.0.113.99 \
 ```
 
 It should output server's IP address.
+
+## Step 5. Install steady-tun on your client
+
+See installation options [here](https://github.com/Snawoot/steady-tun?tab=readme-ov-file#installation).
+
+## Step 6. Run steady-tun
+
+Ensure steady-tun is running as follows:
+
+```bash
+steady-tun -dsthost 203.0.113.99 -dstport 443 -cafile rootCA.pem -cert client1-client.pem -key client1-client-key.pem
+```
+
+Autostart configuration depends on your OS choice and is left to reader's discretion.
