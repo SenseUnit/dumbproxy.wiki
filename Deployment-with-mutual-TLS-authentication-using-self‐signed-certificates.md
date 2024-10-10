@@ -112,6 +112,9 @@ curl --proxy https://203.0.113.99 \
 
 It should output server's IP address.
 
+> [!IMPORTANT]
+> You can stop at this point and use proxy directly with any Chrome-like browser. In order to do that, you'll have to install client certificates and CA into browser. But if you need generic plaintext HTTP proxy without password, compatible with most of applications you'll need an adapter to handle mTLS. In that case read further. 
+
 ## Step 5. Install steady-tun on your client
 
 See installation options [here](https://github.com/Snawoot/steady-tun?tab=readme-ov-file#installation).
