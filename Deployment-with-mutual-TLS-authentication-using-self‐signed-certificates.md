@@ -33,3 +33,74 @@ client1-client-key.pem | **YES** | **NO** | client private key |
 client1-client.pem | **YES** | **NO** | client end-entity certificate |
 rootCA-key.pem | **NO** | **NO** | certificate authority private key |
 rootCA.pem | **YES** | **YES** | certificate authority root certificate |
+
+## Step 2. Install dumbproxy
+
+Assuming `amd64` processor architecture, for other cases get binary [here](https://github.com/SenseUnit/dumbproxy/releases/latest). Run command:
+
+```bash
+curl -Lo /usr/local/bin/dumbproxy 'https://github.com/SenseUnit/dumbproxy/releases/download/v1.12.0/dumbproxy.linux-amd64' && chmod +x /usr/local/bin/dumbproxy
+```
+
+Check if installation was successful. Command `/usr/local/bin/dumbproxy -version` should output `v1.12.0`.
+
+## Step 3. Configure dumbproxy
+
+Create file `/etc/default/dumbproxy` with following content:
+
+```
+OPTIONS=-auth cert:// -cafile /etc/dumbproxy-ca.pem -cert /etc/dumbproxy.pem -key /etc/dumbproxy-key.pem -bind-address :443
+```
+
+Place following content info file `/etc/systemd/system/dumbproxy.service`:
+
+```
+[Unit]
+Description=Dumb Proxy
+Documentation=https://github.com/SenseUnit/dumbproxy/
+After=network.target network-online.target
+Requires=network-online.target
+
+[Service]
+EnvironmentFile=/etc/default/dumbproxy
+User=root
+Group=root
+ExecStart=/usr/local/bin/dumbproxy $OPTIONS
+TimeoutStopSec=5s
+PrivateTmp=true
+ProtectSystem=full
+LimitNOFILE=20000
+
+[Install]
+WantedBy=default.target
+```
+
+Finally, apply systemd configuration:
+
+```
+systemctl daemon-reload
+```
+
+## Step 4. Run dumbproxy
+
+Enable autostart:
+
+```
+systemctl enable dumbproxy
+```
+
+Start service:
+
+```
+systemctl start dumbproxy
+```
+
+You can test if proxy is operational using this command:
+
+```bash
+curl --proxy https://203.0.113.99 \
+	--proxy-cacert rootCA.pem \
+	--proxy-cert client1-client.pem \
+	--proxy-key client1-client-key.pem \
+	https://api.ipify.org ; echo
+```
