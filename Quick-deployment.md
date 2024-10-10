@@ -81,7 +81,7 @@ systemctl start dumbproxy
 You can test if proxy is operational using this command:
 
 ```
-curl -x https://USERNAME:PASSWORD@DOMAIN http://ifconfig.co
+curl -x https://USERNAME:PASSWORD@DOMAIN https://api.ipify.org ; echo
 ```
 
 It should output server's IP address.
