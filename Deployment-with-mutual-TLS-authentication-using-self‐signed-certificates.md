@@ -1,4 +1,5 @@
-**// work in progress**
+> [!WARNING]
+> **Work on this article is in progress.**
 
 This guide explains deployment of secure (HTTP-over-TLS) proxy server on any mainstream Linux distro. In the configuration presented below both client and server authenticate each other using self-signed certificates. Such configuration does not require domain name to be attached to the server and doesn't depend on any external certificate authority.
 
@@ -24,7 +25,7 @@ mkcert -client client1 # client certificate
 
 Following files will appear in your working directory:
 
-| Filename | Placed on client | Placed on server | Description |
+| Filename | Used by client | Used by server | Description |
 | :--- | :---: | :---: | :--- |
 | 203.0.113.99-key.pem | **NO** | **YES** | server private key |
 203.0.113.99.pem | **NO** | **YES** | server end-entity certificate |
