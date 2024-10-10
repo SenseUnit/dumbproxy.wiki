@@ -39,7 +39,9 @@ rootCA.pem | **YES** | **YES** | certificate authority root certificate |
 Assuming `amd64` processor architecture, for other cases get binary [here](https://github.com/SenseUnit/dumbproxy/releases/latest). Run command:
 
 ```bash
-curl -Lo /usr/local/bin/dumbproxy 'https://github.com/SenseUnit/dumbproxy/releases/download/v1.12.0/dumbproxy.linux-amd64' && chmod +x /usr/local/bin/dumbproxy
+curl -Lo /usr/local/bin/dumbproxy \
+	'https://github.com/SenseUnit/dumbproxy/releases/download/v1.12.0/dumbproxy.linux-amd64' \
+	&& chmod +x /usr/local/bin/dumbproxy
 ```
 
 Check if installation was successful. Command `/usr/local/bin/dumbproxy -version` should output `v1.12.0`.
