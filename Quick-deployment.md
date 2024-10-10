@@ -16,10 +16,10 @@ You may check if this step was a success: ping domain name, it should resolve to
 Assuming `amd64` processor architecture, for other cases get binary [here](https://github.com/SenseUnit/dumbproxy/releases/latest). Run command:
 
 ```bash
-curl -Lo /usr/local/bin/dumbproxy 'https://github.com/SenseUnit/dumbproxy/releases/download/v1.11.5/dumbproxy.linux-amd64' && chmod +x /usr/local/bin/dumbproxy
+curl -Lo /usr/local/bin/dumbproxy 'https://github.com/SenseUnit/dumbproxy/releases/download/v1.12.0/dumbproxy.linux-amd64' && chmod +x /usr/local/bin/dumbproxy
 ```
 
-Check if installation was successful. Command `/usr/local/bin/dumbproxy -version` should output `v1.11.5`.
+Check if installation was successful. Command `/usr/local/bin/dumbproxy -version` should output `v1.12.0`.
 
 ## Step 3. Configure dumbproxy
 
