@@ -113,7 +113,7 @@ curl --proxy https://203.0.113.99 \
 It should output server's IP address.
 
 > [!IMPORTANT]
-> You can stop at this point and use proxy directly with any Chrome-like browser. In order to do that, you'll have to install client certificates and CA into browser. It is more convenient to import client certificates in browser if cert and key is packed int PKCS12 bundle. To achieve that generate client certificates like this: `mkcert -client -pkcs12 my-chrome-browser`.
+> You can stop at this point and use proxy directly with any Chrome-like browser. In order to do that, you'll have to install client certificates and CA into browser. It is more convenient to import client certificates in browser if cert and key is packed int PKCS12 bundle. To achieve that generate client certificates like this: `mkcert -client -pkcs12 my-chrome-browser`. The import password will be set to `changeit`.
 > 
 > But if you need generic plaintext HTTP proxy compatible with the most of applications, you'll need an adapter to handle mTLS. In that case read further. 
 
