@@ -99,7 +99,7 @@ Start service:
 systemctl start dumbproxy
 ```
 
-You can test if proxy is operational using this command:
+Check if proxy is operational using this command:
 
 ```bash
 curl --proxy https://203.0.113.99 \
@@ -108,3 +108,5 @@ curl --proxy https://203.0.113.99 \
 	--proxy-key client1-client-key.pem \
 	https://api.ipify.org ; echo
 ```
+
+It should output server's IP address.
