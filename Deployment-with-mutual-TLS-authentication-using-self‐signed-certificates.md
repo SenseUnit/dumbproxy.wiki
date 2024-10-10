@@ -49,7 +49,11 @@ Check if installation was successful. Command `/usr/local/bin/dumbproxy -version
 Create file `/etc/default/dumbproxy` with following content:
 
 ```
-OPTIONS=-auth cert:// -cafile /etc/dumbproxy-ca.pem -cert /etc/dumbproxy.pem -key /etc/dumbproxy-key.pem -bind-address :443
+OPTIONS=-auth cert:// \
+	-cafile /etc/dumbproxy-ca.pem \
+	-cert /etc/dumbproxy.pem \
+	-key /etc/dumbproxy-key.pem \
+	-bind-address :443
 ```
 
 Place following content info file `/etc/systemd/system/dumbproxy.service`:
