@@ -28,11 +28,11 @@ Following files will appear in your working directory:
 | Filename | Used by client | Used by server | Description |
 | :--- | :---: | :---: | :--- |
 | 203.0.113.99-key.pem | **NO** | **YES** | server private key |
-203.0.113.99.pem | **NO** | **YES** | server end-entity certificate |
-client1-client-key.pem | **YES** | **NO** | client private key |
-client1-client.pem | **YES** | **NO** | client end-entity certificate |
-rootCA-key.pem | **NO** | **NO** | certificate authority private key |
-rootCA.pem | **YES** | **YES** | certificate authority root certificate |
+| 203.0.113.99.pem | **NO** | **YES** | server end-entity certificate |
+| client1-client-key.pem | **YES** | **NO** | client private key |
+| client1-client.pem | **YES** | **NO** | client end-entity certificate |
+| rootCA-key.pem | **NO** | **NO** | certificate authority private key |
+| rootCA.pem | **YES** | **YES** | certificate authority root certificate |
 
 ## Step 2. Install dumbproxy
 
@@ -47,6 +47,8 @@ curl -Lo /usr/local/bin/dumbproxy \
 Check if installation was successful. Command `/usr/local/bin/dumbproxy -version` should output `v1.12.0`.
 
 ## Step 3. Configure dumbproxy
+
+Put files `rootCA.pem`, `203.0.113.99.pem` and `203.0.113.99-key.pem` into files `/etc/dumbproxy-ca.pem`, `/etc/dumbproxy.pem` and `/etc/dumbproxy-key.pem` on server respectively.
 
 Create file `/etc/default/dumbproxy` with following content:
 
