@@ -125,3 +125,9 @@ steady-tun -dsthost 203.0.113.99 -dstport 443 -cafile rootCA.pem -cert client1-c
 ```
 
 Autostart configuration depends on your OS choice and is left to reader's discretion.
+
+Now proxy server is available as plain HTTP proxy on local port `127.0.0.1:57800`. You can test it with following command:
+
+```bash
+curl --proxy http://127.0.0.1:57800 https://api.ipify.org ; echo
+```
