@@ -14,7 +14,6 @@ const rotationPeriod = 600 // 10 minutes
 
 function getProxy() {
 	const ts = Math.floor(Date.now() / 1000)
-	print(`rotationPeriod=${Math.floor(ts / rotationPeriod)}`)
 	return serverList[Math.floor(ts / rotationPeriod) % serverList.length]
 }
 ```
