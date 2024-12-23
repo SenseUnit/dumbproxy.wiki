@@ -4,10 +4,15 @@ This cloud-init configuration allows to install virtual server with dumbproxy in
 > Don't forget to replace `USERNAME` and `PASSWORD` with your actual values.
 
 ```yaml
+## template: jinja
 #cloud-config
 write_files:
 - source:
+{% if v1.machine == 'aarch64' %}
+    uri: https://github.com/SenseUnit/dumbproxy/releases/download/v1.19.0/dumbproxy.linux-arm64
+{% else %}
     uri: https://github.com/SenseUnit/dumbproxy/releases/download/v1.19.0/dumbproxy.linux-amd64
+{% endif %}
   path: /usr/local/bin/dumbproxy
   permissions: '0755'
 - content: |
