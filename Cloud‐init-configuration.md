@@ -1,4 +1,4 @@
-This cloud-init configuration allows to install virtual server with dumbproxy in about 30 seconds.
+This cloud-init (24.3.1 and newer) configuration allows to install virtual server with dumbproxy in about 30 seconds.
 
 > [!CAUTION]
 > Don't forget to replace `USERNAME` and `PASSWORD` with your actual values.
