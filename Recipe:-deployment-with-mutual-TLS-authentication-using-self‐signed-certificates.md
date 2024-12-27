@@ -37,11 +37,11 @@ Assuming `amd64` processor architecture, for other cases get binary [here](https
 
 ```bash
 curl -Lo /usr/local/bin/dumbproxy \
-	'https://github.com/SenseUnit/dumbproxy/releases/download/v1.14.1/dumbproxy.linux-amd64' \
+	'https://github.com/SenseUnit/dumbproxy/releases/download/v1.20.0/dumbproxy.linux-amd64' \
 	&& chmod +x /usr/local/bin/dumbproxy
 ```
 
-Check if installation was successful. Command `/usr/local/bin/dumbproxy -version` should output `v1.14.1`.
+Check if installation was successful. Command `/usr/local/bin/dumbproxy -version` should output `v1.20.0`.
 
 ## Step 3. Configure dumbproxy
 
