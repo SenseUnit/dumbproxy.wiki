@@ -1,5 +1,5 @@
 We can rotate upstream proxy from the list with `-js-proxy-router` script like this:
-```
+```js
 const serverList = [
 	"https://USERNAME:PASSWORD@m1.example.com:443",
 	"https://USERNAME:PASSWORD@m2.example.com:443",
