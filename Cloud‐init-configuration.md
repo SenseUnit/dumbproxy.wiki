@@ -9,9 +9,9 @@ This cloud-init (24.3.1 and newer) configuration allows to install virtual serve
 write_files:
 - source:
 {% if v1.machine == 'aarch64' %}
-    uri: https://github.com/SenseUnit/dumbproxy/releases/download/v1.20.0/dumbproxy.linux-arm64
+    uri: https://github.com/SenseUnit/dumbproxy/releases/download/v1.20.1/dumbproxy.linux-arm64
 {% else %}
-    uri: https://github.com/SenseUnit/dumbproxy/releases/download/v1.20.0/dumbproxy.linux-amd64
+    uri: https://github.com/SenseUnit/dumbproxy/releases/download/v1.20.1/dumbproxy.linux-amd64
 {% endif %}
   path: /usr/local/bin/dumbproxy
   permissions: '0755'
