@@ -48,7 +48,7 @@ Use any proxy switching browser extension which supports HTTPS proxies like [thi
 
 ## Using with other applications
 
-It is possible to expose remote HTTPS proxy as a local plaintext HTTP proxy with help of external application which performs remote communication via TLS and exposes local plaintext socket. [steady-tun](https://github.com/Snawoot/steady-tun) appears to be most suitable for this because it supports connection pooling to hide connection delay.
+It is possible to expose remote HTTPS proxy as a local plaintext HTTP proxy with help of external application which performs remote communication via TLS and exposes local plaintext socket. dumbproxy itself can be such application. E.g. running `dumbproxy -bind-address 127.0.0.1:8080 -proxy 'h2://login:password@example.org:443'` exposes remote proxy with TLS and authentication as a local plain HTTP proxy without TLS and authorization.
 
 ## Using with Android
 
