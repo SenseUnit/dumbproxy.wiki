@@ -117,22 +117,29 @@ It should output server's IP address.
 > 
 > But if you need generic plaintext HTTP proxy compatible with the most of applications, you'll need an adapter to handle mTLS. In that case read further. 
 
-## Step 5. Install steady-tun on your client
+## Step 5. Install dumbproxy on your client
 
-See installation options [here](https://github.com/Snawoot/steady-tun?tab=readme-ov-file#installation).
+See installation options [here](https://github.com/SenseUnit/dumbproxy?tab=readme-ov-file#installation).
 
-## Step 6. Run steady-tun
+## Step 6. Run dumbproxy
 
 Ensure steady-tun is running as follows:
 
 ```bash
-steady-tun -dsthost 203.0.113.99 -dstport 443 -cafile rootCA.pem -cert client1-client.pem -key client1-client-key.pem
+dumbproxy -config dp.cfg
+```
+
+having dp.cfg:
+
+```
+bind-address 127.0.0.1:8080
+proxy h2://203.0.113.99?cafile=rootCA.pem&cert=client1-client.pem&key=client1-client-key.pem
 ```
 
 Autostart configuration depends on your OS choice and is left to reader's discretion.
 
-Now proxy server is available as plain HTTP proxy on local port `127.0.0.1:57800`. You can test it with following command:
+Now proxy server is available as plain HTTP proxy on local port `127.0.0.1:8080`. You can test it with following command:
 
 ```bash
-curl --proxy http://127.0.0.1:57800 https://api.ipify.org ; echo
+curl --proxy http://127.0.0.1:8080 https://api.ipify.org ; echo
 ```
