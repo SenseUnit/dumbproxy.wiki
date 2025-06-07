@@ -1,6 +1,6 @@
 In that scenario all TCP traffic which gets through a gateway gets redirected into dumbproxy. Assuming that gateway is operating on some Linux.
 
-We will use redsocks in this to redirect transit TCP connections into a HTTP proxy. Unfortunately, redsocks can't interact directly with a proxy over TLS, so we are going to need dumbproxy on client side as well to expose regular HTTP proxy on a local port.
+We will use [redsocks](https://github.com/darkk/redsocks) in this to redirect transit TCP connections into a HTTP proxy. Unfortunately, redsocks can't interact directly with a proxy over TLS, so we are going to need dumbproxy on client side as well to expose regular HTTP proxy on a local port.
 
 ## Step 1. Setup dumbproxy
 
@@ -8,7 +8,7 @@ All in all, you need to run dumbproxy on local port like this: `dumbproxy -bind-
 
 ## Step 2. Setup redsocks
 
-[redsocks](https://github.com/darkk/redsocks) most likely should be available for installation via your package manager. Use config file like this one:
+Most likely redsocks should be available for installation via your package manager. Use config file like this one:
 
 ```
 base {
