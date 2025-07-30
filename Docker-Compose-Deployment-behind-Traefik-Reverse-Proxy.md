@@ -12,6 +12,8 @@ Full configuration files are provided for context, but the gist of it is these s
         traefik.tcp.services.dumbproxy.loadbalancer.proxyProtocol.version: 2
 ```
 
+Everything else is a typical deployment of Traefik in Docker Compose, see up to date documentation for Traefik you're using.
+
 > [!IMPORTANT] 
 > Don't forget to replace `<your-domain.com>` and `<your-email>` with corresponding literal values.
 
@@ -47,7 +49,6 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - db-data:/var/lib/backup/data
       - /var/run/docker.sock:/var/run/docker.sock
       - ./traefik.yaml:/etc/traefik/traefik.yaml
       - ./dynamic.yaml:/etc/traefik/dynamic.yaml
