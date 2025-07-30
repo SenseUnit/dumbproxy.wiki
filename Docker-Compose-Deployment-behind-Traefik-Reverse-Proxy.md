@@ -67,6 +67,7 @@ services:
         traefik.enable: "true" 
         traefik.tcp.routers.dumbproxy.rule: HostSNI(`<your-domain.com>`)
         traefik.tcp.services.dumbproxy.loadBalancer.server.port: "8080"
+        traefik.tcp.services.dumbproxy.loadBalancer.proxyprotocol.version: "2"
         traefik.tcp.routers.dumbproxy.tls.passthrough: "false"
     dns:
       - 208.67.222.222
