@@ -44,7 +44,7 @@ services:
       - ./acme.json:/etc/traefik/acme.json
 ```
 
-`configs/traefik.yaml`:
+`/etc/traefik/traefik.yaml`:
 
 ```yaml
 global:
@@ -100,7 +100,7 @@ certificatesResolvers:
       tlsChallenge: {}
 ```
 
-`configs/dynamic.yaml`:
+`/etc/traefik/dynamic.yaml`:
 
 ```yaml
 tls:
