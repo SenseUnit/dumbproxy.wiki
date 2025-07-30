@@ -1,5 +1,8 @@
 This example exposes dumbproxy via Traefik reverse proxy, routing connections by domain in SNI of TLS handshake. TLS connection is handled on Traefik side, dumbproxy gets plaintext HTTP connection. Original client address is preserved and passed to dumbproxy (`-proxyproto` option).
 
+> [!IMPORTANT] 
+> Don't forget to replace `<your-domain.com>` and `<your-email>` with corresponding literal values.
+
 `docker-compose.yaml`:
 
 ```yaml
