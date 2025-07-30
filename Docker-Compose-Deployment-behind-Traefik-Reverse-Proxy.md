@@ -1,6 +1,16 @@
 This example exposes dumbproxy via Traefik reverse proxy, routing connections by domain in SNI of TLS handshake. TLS connection is handled on Traefik side, dumbproxy gets plaintext HTTP connection. Original client address is preserved and passed to dumbproxy (`-proxyproto` option).
 
-Full configuration files are provided for
+Full configuration files are provided for context, but the gist of it is these service labels defining how service should be exposed:
+
+```yaml
+        traefik.enable: "true"
+        traefik.tcp.routers.dumbproxy.service: dumbproxy
+        traefik.tcp.routers.dumbproxy.rule: HostSNI(`<your-domain>`)
+        traefik.tcp.routers.dumbproxy.tls: "true"
+        traefik.tcp.routers.dumbproxy.tls.passthrough: "false"
+        traefik.tcp.services.dumbproxy.loadBalancer.server.port: 8080
+        traefik.tcp.services.dumbproxy.loadbalancer.proxyProtocol.version: 2
+```
 
 > [!IMPORTANT] 
 > Don't forget to replace `<your-domain.com>` and `<your-email>` with corresponding literal values.
