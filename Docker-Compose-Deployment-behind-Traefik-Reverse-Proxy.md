@@ -83,3 +83,100 @@ services:
       - source: users
         target: /run/secrets/users.conf
 ```
+
+`configs/traefik.yaml`:
+
+```yaml
+global:
+  checkNewVersion: false
+  sendAnonymousUsage: false
+
+log:
+  level: INFO
+  noColor: false
+  filePath: /dev/stdout
+
+accessLog:
+  filePath: /dev/stdout
+
+providers:
+  swarm:
+    exposedByDefault: false
+    endpoint: unix:///var/run/docker.sock
+    network: traefik_proxy
+    watch: true
+  file:
+    filename: /etc/traefik/dynamic.yaml
+    watch: true
+
+api:
+  dashboard: false
+
+entryPoints:
+  web:
+    address: :80
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+          permanent: true
+
+  websecure:
+    address: :443
+    forwardedHeaders:
+      insecure: true
+    http:
+      tls:
+        certResolver: letsencrypt
+      middlewares:
+        - default@file
+
+certificatesResolvers:
+  letsencrypt:
+    acme:
+      email: <your-email>
+      storage: /etc/traefik/acme.json
+      tlsChallenge: {}
+```
+
+`configs/dynamic.yaml`:
+
+```yaml
+tls:
+  options:
+    default:
+      minVersion: VersionTLS12
+      maxVersion: VersionTLS13
+      sniStrict: true
+      curvePreferences:
+        - CurveP521
+        - CurveP384
+      alpnProtocols:
+        - http/1.1
+        - h2
+        - acme-tls/1
+
+http:
+  middlewares:
+    default:
+      headers:
+        browserXssFilter: true
+        referrerPolicy: strict-origin-when-cross-origin
+        stsPreload: true
+        sslRedirect: true
+        sslTemporaryRedirect: true
+        sslForceHost: true
+        stsSeconds: "31536000"
+        forceSTSHeader: true
+        frameDeny: true
+        contentSecurityPolicy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'
+        contentSecurityPolicyReportOnly: default-src 'self'; script-src 'self' 'nonce-{random}'
+        contentTypeNosniff: true
+        customResponseHeaders:
+          X-Forwarded-Server: traefik
+          Permissions-Policy: camera=(), microphone=(), geolocation=()
+          Cross-Origin-Embedder-Policy: require-corp
+          Cross-Origin-Resource-Policy: same-origin
+          Cross-Origin-Opener-Policy: same-origin
+```
