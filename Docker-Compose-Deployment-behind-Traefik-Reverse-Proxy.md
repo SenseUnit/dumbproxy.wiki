@@ -58,23 +58,11 @@ services:
 `/etc/traefik/traefik.yaml`:
 
 ```yaml
-global:
-  checkNewVersion: false
-  sendAnonymousUsage: false
-
-log:
-  level: INFO
-  noColor: false
-  filePath: /dev/stdout
-
-accessLog:
-  filePath: /dev/stdout
-
 providers:
-  swarm:
+  [swarm|docker]:
     exposedByDefault: false
     endpoint: unix:///var/run/docker.sock
-    network: traefik_proxy
+    network: traefik
     watch: true
   file:
     filename: /etc/traefik/dynamic.yaml
@@ -100,8 +88,6 @@ entryPoints:
     http:
       tls:
         certResolver: letsencrypt
-      middlewares:
-        - default@file
 
 certificatesResolvers:
   letsencrypt:
