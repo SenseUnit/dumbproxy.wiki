@@ -8,6 +8,7 @@ Full configuration files are provided for context, but the gist of it is these s
         traefik.tcp.routers.dumbproxy.rule: HostSNI(`<your-domain>`)
         traefik.tcp.routers.dumbproxy.tls: "true"
         traefik.tcp.routers.dumbproxy.tls.passthrough: "false"
+        traefik.tcp.routers.dumbproxy.tls.certResolver: letsencrypt
         traefik.tcp.services.dumbproxy.loadBalancer.server.port: 8080
         traefik.tcp.services.dumbproxy.loadbalancer.proxyProtocol.version: 2
 ```
