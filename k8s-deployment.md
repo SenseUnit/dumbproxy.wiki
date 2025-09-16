@@ -26,3 +26,49 @@ spec:
         ports:
         - containerPort: 8080
 ```
+
+Service definition:
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: dumbproxy
+  namespace: <your-namespace>
+spec:
+  type: ClusterIP
+  selector:
+    app: dumbproxy
+  ports:
+  - port: 8080
+    protocol: TCP
+```
+
+Ingress definition:
+
+```yaml
+piVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dumbproxy
+  namespace: <your-namespace>
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-production # use cert-manager
+spec:
+  ingressClassName: nginx # use ingress-nginx
+  rules:
+  - host: <your-domain>
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: dumbproxy
+            port:
+              number: 8080
+  tls:
+  - hosts:
+    - <your-domain>
+    secretName: <your-domain>-cert
+```
