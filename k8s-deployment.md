@@ -47,7 +47,7 @@ spec:
 Ingress definition:
 
 ```yaml
-piVersion: networking.k8s.io/v1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: dumbproxy
