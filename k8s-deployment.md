@@ -1,4 +1,4 @@
-Use following deployment definition:
+Use following deployment definition to deploy dumbproxy in kubernetes cluster:
 
 ```yaml
 apiVersion: apps/v1
