@@ -49,7 +49,6 @@ After=network.target network-online.target
 Requires=network-online.target
 
 [Service]
-EnvironmentFile=/etc/default/dumbproxy
 User=root
 Group=root
 ExecStart=/usr/local/bin/dumbproxy -config /etc/dumbproxy.cfg
