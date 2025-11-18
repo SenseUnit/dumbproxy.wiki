@@ -31,10 +31,12 @@ Create password file. Run following command, replacing `USERNAME` and `PASSWORD`
 dumbproxy -passwd /etc/dumbproxy.htpasswd USERNAME PASSWORD
 ```
 
-Configure dumbproxy. Create file `/etc/default/dumbproxy` with following content:
+Configure dumbproxy. Create file `/etc/dumbproxy.cfg` with following content:
 
 ```
-OPTIONS=-auth basicfile://?path=/etc/dumbproxy.htpasswd -autocert -bind-address :443
+auth basicfile://?path=/etc/dumbproxy.htpasswd
+autocert
+bind-address :443
 ```
 
 Place following content info file `/etc/systemd/system/dumbproxy.service`:
@@ -50,7 +52,7 @@ Requires=network-online.target
 EnvironmentFile=/etc/default/dumbproxy
 User=root
 Group=root
-ExecStart=/usr/local/bin/dumbproxy $OPTIONS
+ExecStart=/usr/local/bin/dumbproxy -config /etc/dumbproxy.cfg
 TimeoutStopSec=5s
 PrivateTmp=true
 ProtectSystem=full
