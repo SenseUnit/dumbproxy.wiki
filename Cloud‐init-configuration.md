@@ -16,8 +16,10 @@ write_files:
   path: /usr/local/bin/dumbproxy
   permissions: '0755'
 - content: |
-    OPTIONS=-auth basicfile://?path=/etc/dumbproxy.htpasswd -autocert -bind-address :443
-  path: /etc/default/dumbproxy
+    auth basicfile://?path=/etc/dumbproxy.htpasswd
+    autocert
+    bind-address :443
+  path: /etc/dumbproxy.cfg
 - content: |
     [Unit]
     Description=Dumb Proxy
@@ -26,10 +28,9 @@ write_files:
     Requires=network-online.target
     
     [Service]
-    EnvironmentFile=/etc/default/dumbproxy
     User=root
     Group=root
-    ExecStart=/usr/local/bin/dumbproxy $OPTIONS
+    ExecStart=/usr/local/bin/dumbproxy -config /etc/dumbproxy.cfg
     TimeoutStopSec=5s
     PrivateTmp=true
     ProtectSystem=full
