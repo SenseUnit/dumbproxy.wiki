@@ -18,7 +18,7 @@ readFile("domains.txt")
   .split(/\r?\n|\r|\n/g)
   .forEach(line => {
     line = line.replace(/#.*$/, "").trim(); // strip comment part and whitespace
-    line = line.replace(/\.$/, "").toLowerCase(); // normalize domain name
+    line = normalizeDomain(line); // normalize domain name
     if (line !== "") {
       domains.add(line);
     }
