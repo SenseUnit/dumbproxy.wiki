@@ -29,9 +29,9 @@ readFile("domains.txt")
 function getProxy(req, dst, username) {
   let host = normalizeDomain(dst.originalHost);
   do {
-    if (domains.has(host)) return "http://192.168.88.1:8001"; //proxy
-    host = host.replace(/^[^\.]*./, "");
-  } while (host.indexOf(".") !== -1);
+    if (domains.has(host)) return "http://192.168.88.1:8001"; // proxy
+    host = host.replace(/^[^\.]*.|[^\.]*$/, "");
+  } while (host);
   return ""; //bypass
 }
 ```
