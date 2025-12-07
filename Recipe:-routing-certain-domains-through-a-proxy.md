@@ -32,6 +32,6 @@ function getProxy(req, dst, username) {
     if (domains.has(host)) return "http://192.168.88.1:8001"; // proxy
     host = host.replace(/^[^\.]*.|[^\.]*$/, "");
   } while (host);
-  return ""; //bypass
+  return ""; // bypass
 }
 ```
