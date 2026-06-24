@@ -6,10 +6,14 @@ Usually it's not an issue, but some people may find undesirable to have Go TLS l
 > If you need HTTP/2 to work in that case, you need to set your reverse proxy to negotiate HTTP/2 via ALPN.
 > HAProxy example:
 > ```
-> frontend www
-> mode http
-> bind :443 ssl crt /path/to/cert.crt alpn h2,http/1.1
-> default_backend servers
+> frontend dp_fe
+>   mode tcp
+>   bind :443 ssl crt /path/to/cert.crt alpn h2,http/1.1
+>   default_backend dp_be
+> 
+> backend dp_be
+>   mode tcp
+>   server dp 127.0.0.1:8080 
 > ```
 
 
