@@ -16,7 +16,7 @@ Usually it's not an issue, but some people may find undesirable to have Go TLS l
 >   server dp 127.0.0.1:8080 send-proxy-v2
 > ```
 > 
-> Note `alpn` option of the `bind` directive.
+> Note `alpn` option of the `bind` directive. This example assumes dumbproxy is running on local port `127.0.0.1:8080` with `-proxyproto` option enabled to properly recover client IP address from incoming connection.
 
 
 ## Client side
