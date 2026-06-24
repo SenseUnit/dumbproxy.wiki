@@ -13,8 +13,10 @@ Usually it's not an issue, but some people may find undesirable to have Go TLS l
 > 
 > backend dp_be
 >   mode tcp
->   server dp 127.0.0.1:8080 
+>   server dp 127.0.0.1:8080 send-proxy-v2
 > ```
+> 
+> Note `alpn` option of the `bind` directive.
 
 
 ## Client side
